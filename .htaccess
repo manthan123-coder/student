@@ -1,0 +1,5 @@
+Options -Indexes
+
+<Files "jwt-secret.php">
+    Require all denied
+</Files>
