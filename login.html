@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login</title>
+    <link rel="stylesheet" href="form.css">
+</head>
+<body>
+    <main class="form">
+        <h1>Student Login</h1>
+        <p id="loginError" class="error-message" role="alert" hidden>Incorrect email or password.</p>
+        <p id="authExpired" class="error-message" role="alert" hidden>Your login expired or is invalid. Please log in again.</p>
+        <p id="emailExists" class="error-message" role="alert" hidden>This email is already registered. Log in with your existing password.</p>
+        <p id="registrationSuccess" class="success-message" role="status" hidden>Registration successful. Log in with your registered email and password.</p>
+        <p id="logoutSuccess" class="success-message" role="status" hidden>You have been logged out.</p>
+        <form action="login.php" method="post" autocomplete="on">
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email" autocomplete="username" required><br><br>
+
+            <label for="password">Password:</label><br>
+            <div class="password-input">
+                <input type="password" id="password" name="password" autocomplete="current-password" required>
+                <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" aria-controls="password" data-password-toggle>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Zm10-3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/><path class="password-slash" d="m4 4 16 16"/></svg>
+                    <span class="visually-hidden">Show password</span>
+                </button>
+            </div><br><br>
+
+            <p class="autofill-note">For autofill next time, save the credentials in your browser when prompted.</p>
+            <button type="submit">Log in</button>
+        </form>
+        <p class="form-link">New student? <a href="form.html">Register</a></p>
+    </main>
+    <script src="password-toggle.js"></script>
+    <script>
+        if (new URLSearchParams(window.location.search).has("error")) {
+            document.getElementById("loginError").hidden = false;
+        }
+        if (new URLSearchParams(window.location.search).get("error") === "auth") {
+            document.getElementById("loginError").hidden = true;
+            document.getElementById("authExpired").hidden = false;
+        }
+        if (new URLSearchParams(window.location.search).has("registered")) {
+            document.getElementById("registrationSuccess").hidden = false;
+        }
+        if (new URLSearchParams(window.location.search).has("exists")) {
+            document.getElementById("emailExists").hidden = false;
+        }
+        if (new URLSearchParams(window.location.search).has("logged_out")) {
+            document.getElementById("logoutSuccess").hidden = false;
+        }
+    </script>
+</body>
+</html>
